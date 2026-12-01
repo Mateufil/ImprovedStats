@@ -33,11 +33,12 @@ To access some extra stats you need to press the stat with a <cg>+ symbol</c> ne
 - Secret Coins
 	- <cy>Main Coins, Tower Coins, Map Pack Coins, Other Coins</c>
 - User Coins
-	- <cy>Unverified Coins</c>
+	- <cy>Classic, Platformer</c>
+	- <cy>Unverified Coins: Classic, Platformer</c>
 - Collected Diamonds
 	- <cy>Diamond Shards</c>
 - Collected Orbs
-	- <cy>Current Orbs</c>
+	- <cy>Current Orbs, Keys Gained, Key Progress</c>
 
 ### Levels
 - Official Levels
@@ -111,6 +112,7 @@ To access some extra stats you need to press the stat with a <cg>+ symbol</c> ne
 
 ### Other
 - Liked/Disliked Levels
+	- <cy>Recent Likes, Recent Dislikes</c>
 - Rated Levels
 - Destroyed Players
 - <cy>Global Rank</c>
@@ -126,7 +128,7 @@ To pin a stat you need to go into the info menu by pressing a stat, and then pre
 Pinned stats appear on the <cj>first page</c> of the <cl>Stats Menu</c>.
 
 ## <cg>Feedback</c>
-If you have any feedback, suggestions or bug reports for this mod, you can create an issue on the mod's [GitHub](https://github.com/Mateufil/ImprovedStats).
+If you have any feedback, suggestions or bug reports for this mod, you can create an issue on the mod's [GitHub](https://github.com/Mateufil/ImprovedStats/issues).
 
 This is my first mod, so some feedback would be nice!
 

@@ -8,11 +8,15 @@
 	},
 	"id": "mateufil.improved-stats",
 	"name": "Improved Stats",
-	"version": "v1.6.1",
+	"version": "v1.6.2",
 	"developer": "Mateufil",
 	"description": "Improves the Stats Menu!",
 	"links": {
 		"source": "https://github.com/Mateufil/ImprovedStats"
+	},
+	"issues": {
+		"info": "You can report issues on the mod's GitHub",
+		"url": "https://github.com/Mateufil/ImprovedStats/issues"
 	},
 	"dependencies": {},
 	"settings": {

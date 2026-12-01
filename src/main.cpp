@@ -431,8 +431,49 @@ public:
 				mainCoins, towerCoins,
 				packCoins, otherCoins
 			));
+		} else if (m_statInfoId == "10") { // Liked Levels
+			auto liked = 0;
+			auto disliked = 0;
+			for (auto [key, level] : CCDictionaryExt<std::string_view, GJGameLevel>(GameLevelManager::sharedState()->m_onlineLevels)) {
+				if (GameLevelManager::sharedState()->hasLikedItem(LikeItemType::Level, level->m_levelID, true, 0)) {
+					liked++;
+				} else if (GameLevelManager::sharedState()->hasLikedItem(LikeItemType::Level, level->m_levelID, false, 0)) {
+					disliked++;
+				}
+			}
+			statDesc.append(fmt::format("\n\n<cg>Recent Likes:</c> {}\n<cr>Recent Dislikes:</c> {}", addCommas(liked), addCommas(disliked)));
 		} else if (m_statInfoId == "12") { // User Coins
-			statDesc.append(fmt::format("\n\n<co>Unverified Coins:</c> {}", addCommas(GameStatsManager::sharedState()->m_pendingUserCoins->count())));
+			auto classicCoins = 0;
+			auto platformerCoins = 0;
+			auto classicPending = 0;
+			auto platformerPending = 0;
+			for (auto [key, data] : CCDictionaryExt<std::string_view, CCString>(GameStatsManager::sharedState()->m_verifiedUserCoins)) {
+				auto split = string::splitView(key, "_");
+				auto level = GameLevelManager::sharedState()->getSavedLevel(numFromString<int>(key).unwrapOr(0));
+				if (level) {
+					if (level->isPlatformer()) {
+						platformerCoins++;
+					} else {
+						classicCoins++;
+					}
+				}
+			}
+			for (auto [key, data] : CCDictionaryExt<std::string_view, CCString>(GameStatsManager::sharedState()->m_pendingUserCoins)) {
+				auto split = string::splitView(key, "_");
+				auto level = GameLevelManager::sharedState()->getSavedLevel(numFromString<int>(key).unwrapOr(0));
+				if (level) {
+					if (level->isPlatformer()) {
+						platformerPending++;
+					} else {
+						classicPending++;
+					}
+				}
+			}
+			statDesc.append(fmt::format("\n\n<cy>Classic:</c> {}     <cj>Platformer:</c> {}\n\n<co>Unverified Coins:</c> {}\n<cs>Classic:</c> {}     <cl>Platformer:</c> {}",
+				addCommas(classicCoins), addCommas(platformerCoins),
+				addCommas(GameStatsManager::sharedState()->m_pendingUserCoins->count()),
+				addCommas(classicPending), addCommas(platformerPending)
+			));
 		} else if (m_statInfoId == "13") { // Diamonds
 			statDesc.append(fmt::format("\n\n<cf>Diamond Shards:</c> {}", addCommas(GameStatsManager::sharedState()->getStat("29"))));
 		} else if (m_statInfoId == "15") { // Daily Levels
@@ -478,7 +519,13 @@ public:
 				addCommas(recalledLevels)
 			));
 		} else if (m_statInfoId == "22") { // Orbs
-			statDesc.append(fmt::format("\n\n<cl>Current Orbs:</c> {}", addCommas(GameStatsManager::sharedState()->getStat("14"))));
+			auto collectedOrbs = GameStatsManager::sharedState()->getStat("22");
+			statDesc.append(fmt::format(
+				"\n\n<cl>Current Orbs:</c> {}\n<cy>Keys Gained:</c> {}\n<co>Key Progress:</c> {} / 500",
+				addCommas(GameStatsManager::sharedState()->getStat("14")),
+				addCommas(GameStatsManager::sharedState()->m_bonusKey),
+				addCommas(collectedOrbs % 500)
+			));
 		} else if (m_statInfoId == "28") { // Moons
 			auto moons = 0;
 			auto maxMoons = 0;
@@ -1716,7 +1763,7 @@ public:
 		},
 		{
 			{"Other"},
-			{"10", "Liked\nLevels", 0.6f, "GJ_like2Btn_001.png", 0.55f},
+			{"10", "Liked\nLevels", 0.6f, "GJ_like2Btn_001.png", 0.55f, true},
 			{"11", "Rated\nLevels", 0.6f, "GJ_starBtn_001.png", 0.55f},
 			{"9", "Destroyed\nPlayers", 0.6f, "particle_220_001.png", 1.3f},
 			{"rank", "Global\nRank", 0.6f, "rankIcon_top500_001.png", 1.3f},
@@ -1735,7 +1782,7 @@ public:
 		{"7", {"Map Packs", "Total amount of completed <cg>Map Packs</c>.\nMaximum amount is <cp>65</c>."}},
 		{"8", {"Secret Coins", "Total amount of collected <co>Secret Coins</c>.\nMaximum amount is <cp>164</c>."}},
 		{"9", {"Destroyed Players", "Total amount of <co>Destroyed Players</c> on the <cl>Main Menu</c>."}},
-		{"10", {"Liked Levels", "Total amount of <cp>Liked or Disliked</c> <cj>Online Levels</c>."}},
+		{"10", {"Liked Levels", "Total amount of <cp>Liked or Disliked</c> <cj>Online Levels</c>.\n<cr>(Old likes get removed from the save, so only recent ones show up)</c>"}},
 		{"11", {"Rated Levels", "Total amount of <cy>Rated</c> <cj>Online Levels</c>."}},
 		{"12", {"User Coins", "Total amount of collected <cc>User Coins</c>."}},
 		{"13", {"Collected Diamonds", "Total amount of collected <cf>Diamonds</c>."}},
@@ -2013,7 +2060,6 @@ protected:
 };
 
 class $modify(MenuLayer) {
-
 	bool init() {
 		if (!MenuLayer::init()) return false;
 

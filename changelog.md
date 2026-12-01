@@ -1,3 +1,12 @@
+# <cj>v1.6.2</c>
+- <cg>Added extra stats to User Coins:</c>
+	- Classic, Platformer
+	- Unverified Coins: Classic, Platformer
+- <cg>Added extra stats to Collected Orbs</c>
+	- Keys Gained, Key Progress
+- <cg>Added extra stats to Liked Levels:</c>
+	- Recent Likes, Recent Dislikes
+
 # <cl>v1.6.1</c>
 - <cg>Added extra stat to Stars:</c>
 	- Main Level Stars
